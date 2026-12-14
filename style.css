@@ -1691,50 +1691,108 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   .learning-card__title { font-size: 15.5px; }
   .learning-card__desc { font-size: 12.5px; }
 
-  /* Achievements, Certifications & Coding Profiles on Phone */
-  .achv { padding: 48px 0 36px; }
-  .achv__container { padding: 0 16px; }
-  .achv__header { margin-bottom: 28px; }
-  .cert-grid-7 { gap: 10px; margin-bottom: 28px; }
-  .cert-card-v2 { flex: 1 1 calc(50% - 6px); max-width: none; min-width: 140px; padding: 15px 11px; border-radius: 16px; }
-  .cert-card-v2__icon { width: 40px; height: 40px; font-size: 18px; border-radius: 12px; margin-bottom: 10px; }
-  .cert-card-v2__title { font-size: 12.5px; }
-  .cert-card-v2__org { font-size: 11px; margin-bottom: 10px; }
-  .cert-card-v2__btn { font-size: 10.5px; padding: 4px 9px; }
+  /* Achievements, Certifications & Coding Profiles on Phone (1-screen compact) */
+  .achv { padding: 36px 0 28px; }
+  .achv__container { padding: 0 14px; }
+  .achv__header { margin-bottom: 16px; }
+  .achv__subtitle { font-size: 12px; margin-top: 4px; }
 
-  .ghc { padding: 16px 14px; border-radius: 16px; margin-bottom: 24px; }
-  .ghc__title { font-size: 14px; }
-  .ghc__link { font-size: 11.5px; }
-  .ghc__svg { min-width: 480px; }
+  .cert-grid-7 {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .cert-grid-7::-webkit-scrollbar { display: none; }
+  .cert-card-v2 {
+    flex: 0 0 156px;
+    max-width: 156px;
+    min-width: 156px;
+    scroll-snap-align: start;
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+  .cert-card-v2__icon { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; margin-bottom: 7px; }
+  .cert-card-v2__title { font-size: 11.5px; margin-bottom: 3px; line-height: 1.25; }
+  .cert-card-v2__org { font-size: 10px; margin-bottom: 8px; }
+  .cert-card-v2__btn { font-size: 10px; padding: 4px 8px; border-radius: 8px; }
 
-  .achv__profiles-row { gap: 18px; }
-  .codolio__card { padding: 18px 16px; border-radius: 18px; }
-  .codolio__avatar-wrap { width: 74px; height: 74px; }
-  .codolio__name { font-size: 15px; }
-  .codolio__mini-val { font-size: 18px; }
-  .cp__title { font-size: 15px; margin-bottom: 10px; }
-  .cp__grid, .ast__grid { gap: 10px; }
-  .cp__item { padding: 13px 8px; border-radius: 14px; }
-  .cp__icon { width: 38px; height: 38px; }
-  .cp__icon svg { width: 20px; height: 20px; }
-  .cp__name { font-size: 12px; }
-  .cp__sub { font-size: 9.5px; }
-  .ast__card { padding: 14px 10px; border-radius: 14px; }
-  .ast__icon { width: 36px; height: 36px; margin-bottom: 8px; }
-  .ast__icon svg { width: 18px; height: 18px; }
-  .ast__num { font-size: 20px; }
-  .ast__label { font-size: 10.5px; }
+  .ghc { padding: 12px; border-radius: 14px; margin-bottom: 14px; }
+  .ghc__header { margin-bottom: 8px; }
+  .ghc__title { font-size: 12.5px; }
+  .ghc__link { font-size: 10.5px; }
+  .ghc__svg { min-width: 380px; max-height: 76px; object-fit: cover; }
 
-  /* Leadership on Phone */
-  .leadership-section { padding: 46px 0 50px; }
-  .leadership-container { padding: 0 16px; }
-  .leadership-header { margin-bottom: 26px; }
-  .leadership-grid { gap: 12px; }
-  .lead-card { flex: 1 1 100%; max-width: 100%; padding: 16px; border-radius: 16px; gap: 12px; }
-  .lead-card__icon { width: 40px; height: 40px; font-size: 18px; border-radius: 12px; }
-  .lead-card__role { font-size: 14px; }
-  .lead-card__org { font-size: 12px; }
-  .lead-card__period { font-size: 10.5px; }
+  .achv__profiles-row { gap: 12px; }
+  .codolio__card {
+    display: grid;
+    grid-template-columns: 50px 1fr auto;
+    grid-template-areas:
+      "avatar name btn"
+      "avatar stats btn";
+    align-items: center;
+    text-align: left;
+    gap: 2px 10px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .codolio__top, .codolio__handle { display: none; }
+  .codolio__avatar-wrap { grid-area: avatar; width: 50px; height: 50px; margin: 0; }
+  .codolio__name { grid-area: name; font-size: 13px; margin: 0; }
+  .codolio__mini-stats {
+    grid-area: stats;
+    display: flex;
+    gap: 10px;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .codolio__mini-val { display: inline; font-size: 12px; margin-right: 3px; }
+  .codolio__mini-lbl { font-size: 10px; }
+  .codolio__btn { grid-area: btn; width: auto; padding: 7px 11px; font-size: 10.5px; border-radius: 9px; margin: 0; white-space: nowrap; }
+  .codolio__btn svg { display: none; }
+
+  .profiles-right-col { gap: 12px; }
+  .cp { margin-bottom: 0; }
+  .cp__title { font-size: 13px; margin-bottom: 8px; }
+  .cp__grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .cp__item { padding: 9px 4px; border-radius: 12px; gap: 4px; }
+  .cp__icon { width: 32px; height: 32px; margin-bottom: 0; }
+  .cp__icon svg { width: 16px; height: 16px; }
+  .cp__svg-text { font-size: 10px; }
+  .cp__name { font-size: 10.5px; }
+  .cp__sub { display: none; }
+
+  .ast__grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .ast__card {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    column-gap: 8px;
+    align-items: center;
+    text-align: left;
+    padding: 9px 10px;
+    border-radius: 12px;
+  }
+  .ast__icon { grid-row: 1 / 3; width: 32px; height: 32px; border-radius: 9px; margin: 0; }
+  .ast__icon svg { width: 16px; height: 16px; }
+  .ast__num { font-size: 16px; margin-bottom: 1px; }
+  .ast__label { font-size: 10px; line-height: 1.2; }
+
+  /* Leadership on Phone (1-screen compact) */
+  .leadership-section { padding: 34px 0 38px; overflow-x: hidden; }
+  .leadership-container { padding: 0 14px; }
+  .leadership-header { margin-bottom: 16px; }
+  .leadership-subtitle { font-size: 12px; margin-top: 4px; }
+  .leadership-grid { gap: 8px; }
+  .lead-card { flex: 1 1 100%; max-width: 100%; padding: 10px 12px; border-radius: 13px; gap: 10px; align-items: center; }
+  .lead-card__icon { width: 32px; height: 32px; font-size: 15px; border-radius: 9px; }
+  .lead-card__role { font-size: 12.5px; margin-bottom: 1px; }
+  .lead-card__org { font-size: 11px; margin-bottom: 1px; }
+  .lead-card__period { font-size: 9.5px; }
 
   /* Contact on Phone */
   .cs-section { padding: 46px 16px 64px; }
@@ -1762,7 +1820,6 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 
 @media screen and (max-width: 390px) {
   .cap-card { flex: 1 1 100%; }
-  .cert-card-v2 { flex: 1 1 100%; }
   .home-content h1 { font-size: 28px; }
 }
 
