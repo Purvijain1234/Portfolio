@@ -196,7 +196,7 @@
     });
   }
 
-  // ── 9. SKILLS MARQUEE (Strictly Requested 33 Skills Only) ──
+  // ── 9. SKILLS MARQUEE (Strictly Requested 33 Skills Only in 3 Layers) ──
   const row1Skills = [
     { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
     { name: 'C', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg' },
@@ -208,21 +208,24 @@
     { name: 'LLM', emoji: '🤖' },
     { name: 'RAG', emoji: '🔍' },
     { name: 'GenAI', emoji: '✨' },
-    { name: 'Pandas', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg' },
+    { name: 'Pandas', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg' }
+  ];
+
+  const row2Skills = [
     { name: 'NumPy', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg' },
     { name: 'Matplotlib', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg' },
     { name: 'Scikit-learn', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg' },
     { name: 'Seaborn', icon: 'https://seaborn.pydata.org/_images/logo-mark-lightbg.svg' },
     { name: 'TensorFlow', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
-    { name: 'Excel', emoji: '📗' }
-  ];
-
-  const row2Skills = [
+    { name: 'Excel', emoji: '📗' },
     { name: 'Power BI', emoji: '📊' },
     { name: 'EDA', emoji: '📉' },
     { name: 'Data Analysis', emoji: '🔬' },
     { name: 'Data Visualization', emoji: '📈' },
-    { name: 'DSA', emoji: '🌲' },
+    { name: 'DSA', emoji: '🌲' }
+  ];
+
+  const row3Skills = [
     { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
     { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
     { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
@@ -251,6 +254,7 @@
   };
   renderMarquee('marqueeRow1', row1Skills);
   renderMarquee('marqueeRow2', row2Skills);
+  renderMarquee('marqueeRow3', row3Skills);
 
   // ── 10. EXPERIENCE MODAL ──
   const experiences = [
@@ -609,22 +613,30 @@
   const miniArrowRight = document.getElementById('miniArrowRight');
 
   if (miniTrack) {
-    miniTrack.innerHTML = allMiniProjects.map(renderMiniCard).join('');
-    miniTrack.addEventListener('scroll', () => {
-      const max = miniTrack.scrollWidth - miniTrack.clientWidth;
-      const pct = max > 0 ? Math.max((miniTrack.scrollLeft / max) * 100, 8) : 100;
+    const loopItems = [...allMiniProjects, ...allMiniProjects];
+    miniTrack.innerHTML = loopItems.map(renderMiniCard).join('');
+
+    const getHalfWidth = () => miniTrack.scrollWidth / 2;
+
+    const updateMiniProgress = () => {
+      const half = getHalfWidth();
+      if (half <= 0) return;
+      const pos = ((miniTrack.scrollLeft % half) + half) % half;
+      const pct = Math.max((pos / half) * 100, 6);
       if (miniProgressBar) miniProgressBar.style.width = `${pct}%`;
-    }, { passive: true });
+    };
+    miniTrack.addEventListener('scroll', updateMiniProgress, { passive: true });
 
     let isDown = false, startX = 0, scrollStart = 0;
     let isHovered = false, isTouchPaused = false;
+    let manualGlideUntil = 0;
 
     miniTrack.addEventListener('mouseenter', () => { isHovered = true; });
     miniTrack.addEventListener('mouseleave', () => { isHovered = false; });
     miniTrack.addEventListener('focusin', () => { isHovered = true; });
     miniTrack.addEventListener('focusout', () => { isHovered = false; });
     miniTrack.addEventListener('touchstart', () => { isTouchPaused = true; }, { passive: true });
-    miniTrack.addEventListener('touchend', () => { setTimeout(() => { isTouchPaused = false; }, 1200); }, { passive: true });
+    miniTrack.addEventListener('touchend', () => { setTimeout(() => { isTouchPaused = false; }, 1400); }, { passive: true });
 
     miniTrack.addEventListener('mousedown', (e) => {
       isDown = true;
@@ -637,6 +649,11 @@
       if (!isDown) return;
       e.preventDefault();
       miniTrack.scrollLeft = scrollStart - ((e.pageX - miniTrack.offsetLeft) - startX) * 1.4;
+      const half = getHalfWidth();
+      if (half > 0) {
+        if (miniTrack.scrollLeft >= half) miniTrack.scrollLeft -= half;
+        else if (miniTrack.scrollLeft < 0) miniTrack.scrollLeft += half;
+      }
     });
 
     const getStepWidth = () => {
@@ -644,44 +661,59 @@
       return card ? card.offsetWidth + 22 : 317;
     };
 
-    const advanceCarousel = () => {
-      if (window.innerWidth < 768 || isHovered || isDown || isTouchPaused || document.hidden) return;
-      const maxScroll = miniTrack.scrollWidth - miniTrack.clientWidth;
-      if (maxScroll <= 0) return;
-      if (miniTrack.scrollLeft >= maxScroll - 12) {
-        miniTrack.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        miniTrack.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
-      }
-    };
+    const glideStep = (delta) => {
+      const duration = 360;
+      const startTime = performance.now();
+      const startPos = miniTrack.scrollLeft;
+      const half = getHalfWidth();
+      manualGlideUntil = startTime + duration + 120;
 
-    let autoTimer = setInterval(advanceCarousel, 2500);
-    const resetAutoScroll = () => {
-      clearInterval(autoTimer);
-      autoTimer = setInterval(advanceCarousel, 2500);
+      const animateStep = (now) => {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        let next = startPos + delta * eased;
+        if (half > 0) {
+          if (next >= half) next -= half;
+          else if (next < 0) next += half;
+        }
+        miniTrack.scrollLeft = next;
+        if (t < 1) requestAnimationFrame(animateStep);
+      };
+      requestAnimationFrame(animateStep);
     };
 
     if (miniArrowLeft) {
       miniArrowLeft.addEventListener('click', () => {
-        if (miniTrack.scrollLeft <= 10) {
-          miniTrack.scrollTo({ left: miniTrack.scrollWidth, behavior: 'smooth' });
-        } else {
-          miniTrack.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+        const half = getHalfWidth();
+        if (half > 0 && miniTrack.scrollLeft < getStepWidth()) {
+          miniTrack.scrollLeft += half;
         }
-        resetAutoScroll();
+        glideStep(-getStepWidth());
       });
     }
     if (miniArrowRight) {
-      miniArrowRight.addEventListener('click', () => {
-        const maxScroll = miniTrack.scrollWidth - miniTrack.clientWidth;
-        if (miniTrack.scrollLeft >= maxScroll - 12) {
-          miniTrack.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          miniTrack.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
-        }
-        resetAutoScroll();
-      });
+      miniArrowRight.addEventListener('click', () => glideStep(getStepWidth()));
     }
+
+    let lastFrame = performance.now();
+    const speedPxPerSec = 68;
+    const continuousTick = (now) => {
+      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
+      const canRun = !isHovered && !isDown && !isTouchPaused && !document.hidden && now >= manualGlideUntil;
+      if (canRun) {
+        const half = getHalfWidth();
+        if (half > 0) {
+          miniTrack.scrollLeft += speedPxPerSec * dt;
+          if (miniTrack.scrollLeft >= half) {
+            miniTrack.scrollLeft -= half;
+          }
+        }
+      }
+      requestAnimationFrame(continuousTick);
+    };
+    requestAnimationFrame(continuousTick);
   }
 
   // ── 13. COMBINED ACHIEVEMENTS & CERTIFICATIONS (Strictly Requested 7 Only) ──
