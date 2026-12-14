@@ -349,7 +349,7 @@
       title: 'RAG Chatbot',
       urlLabel: 'rag-chatbot-sklm.onrender.com',
       demo: 'https://rag-chatbot-sklm.onrender.com/',
-      repo: 'https://github.com/Purvijain1234/UniGuide-AI-RAG-Chatbot',
+      repo: 'https://github.com/Purvijain1234/RAG-Chatbot',
       tech: ['Python', 'RAG', 'Ollama', 'Hugging Face', 'Llama 3.2', 'BGE Embeddings'],
       features: [
         'Built a Retrieval-Augmented Generation (RAG) chatbot that answers questions from PDF, JPG, and PNG documents.',
@@ -361,7 +361,7 @@
       title: 'ReelFind | YouTube Recommender',
       urlLabel: 'reelfind-skc7.onrender.com',
       demo: 'https://reelfind-skc7.onrender.com/',
-      repo: 'https://github.com/Purvijain1234',
+      repo: 'https://github.com/Purvijain1234/ReelFind',
       tech: ['Python', 'FastAPI', 'MySQL', 'Scikit-learn', 'YouTube Data API', 'JavaScript', 'REST APIs'],
       features: [
         'Built a full-stack content-based recommender converting video metadata into sparse vectors (scikit-learn HashingVectorizer) and ranking similar videos via cosine similarity.',
@@ -513,7 +513,7 @@
       description: 'Content-based video recommendation engine vectorizing metadata with HashingVectorizer and cosine similarity ranking.',
       tech: ['Python', 'FastAPI', 'Scikit-learn'],
       img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80',
-      repo: 'https://reelfind-skc7.onrender.com/'
+      repo: 'https://github.com/Purvijain1234/ReelFind'
     },
     {
       tagLabel: 'Forecasting ML',
@@ -625,70 +625,7 @@
   if (miniArrowLeft && miniTrack) miniArrowLeft.addEventListener('click', () => miniTrack.scrollBy({ left: -330, behavior: 'smooth' }));
   if (miniArrowRight && miniTrack) miniArrowRight.addEventListener('click', () => miniTrack.scrollBy({ left: 330, behavior: 'smooth' }));
 
-  // ── 13. LEARNING REPOSITORIES: 1D FLEXBOX (DA, ML, NLP, DSA) ──
-  const learningRepos = [
-    {
-      icon: '📊',
-      lang: 'Python · Data Analysis',
-      title: 'Data Analysis',
-      repoName: 'Purvijain1234/Data-Analysis-with-Python',
-      desc: 'Structured repository covering NumPy, Pandas, Matplotlib, Seaborn, and exploratory data analysis.',
-      topics: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'EDA'],
-      url: 'https://github.com/Purvijain1234/Data-Analysis-with-Python'
-    },
-    {
-      icon: '🤖',
-      lang: 'Python · Scikit-learn',
-      title: 'Machine Learning (ML)',
-      repoName: 'Purvijain1234/Machine-Learning',
-      desc: 'End-to-end ML learning repo covering preprocessing, regression, classification, evaluation, and ML projects.',
-      topics: ['Preprocessing', 'Regression', 'Classification', 'Evaluation'],
-      url: 'https://github.com/Purvijain1234/Machine-Learning'
-    },
-    {
-      icon: '🧠',
-      lang: 'Python · NLP',
-      title: 'Natural Language Processing',
-      repoName: 'Purvijain1234/Natural-Language-Processing-by-Purvi-Jain',
-      desc: 'Hands-on NLP learning path from text preprocessing and TF-IDF to Word2Vec embeddings and NLP projects.',
-      topics: ['Tokenization', 'TF-IDF', 'Word2Vec', 'CBoW'],
-      url: 'https://github.com/Purvijain1234/Natural-Language-Processing-by-Purvi-Jain'
-    },
-    {
-      icon: '🌲',
-      lang: 'C++ · DSA',
-      title: 'DSA in C++',
-      repoName: 'Purvijain1234/DSA-in-Cpp',
-      desc: 'Topic-wise Data Structures & Algorithms notes, patterns, and C++ solutions across Arrays, Trees, Graphs, and DP.',
-      topics: ['Arrays', 'Trees & Graphs', 'Dynamic Programming', 'Patterns'],
-      url: 'https://github.com/Purvijain1234/DSA-in-Cpp'
-    }
-  ];
-
-  const learningsGrid = document.getElementById('learningsGrid');
-  if (learningsGrid) {
-    learningsGrid.innerHTML = learningRepos.map((r) => `
-      <article class="learning-card reveal-child" data-cursor="expand">
-        <div class="learning-card__top">
-          <div class="learning-card__icon">${r.icon}</div>
-          <span class="learning-card__lang">${r.lang}</span>
-        </div>
-        <div>
-          <h3 class="learning-card__title">${r.title}</h3>
-          <div class="learning-card__repo-name">${r.repoName}</div>
-        </div>
-        <p class="learning-card__desc">${r.desc}</p>
-        <div class="learning-card__topics">
-          ${r.topics.map((t) => `<span class="learning-card__topic">${t}</span>`).join('')}
-        </div>
-        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="learning-card__link">
-          <span>Open Repository →</span>
-        </a>
-      </article>
-    `).join('');
-  }
-
-  // ── 14. COMBINED ACHIEVEMENTS & CERTIFICATIONS (Strictly Requested 7 Only) ──
+  // ── 13. COMBINED ACHIEVEMENTS & CERTIFICATIONS (Strictly Requested 7 Only) ──
   // const certFolderUrl = 'https://drive.google.com/drive/folders/1UQfBVaLdDl66hGQDGEJ6fHVNQpFzjmjv?usp=sharing';
   const certFolderUrl1 = 'https://drive.google.com/file/d/137HeHTenM9s_pxERUDuO9dkNlGuJ6nJQ/view?usp=drive_link';
   const certFolderUrl2 = 'https://drive.google.com/file/d/1oxYc_Fv6LgDVfiQWhySPviStOp_BdkKF/view?usp=drive_link';
