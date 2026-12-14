@@ -715,28 +715,6 @@
     `).join('');
   }
 
-  // ── 15. LEADERSHIP SECTION (4 Requested Roles) ──
-  const leadershipRoles = [
-    { icon: '💼', role: 'Placement Cell Coordinator', org: 'BPDSEU', period: 'Jul 2025 to Present' },
-    { icon: '📣', role: 'Social Media Head', org: 'Urja Newsletter', period: 'Jan 2026 to Present' },
-    { icon: '📖', role: 'Vice President', org: 'Literary Club, BPDSEU', period: 'Dec 2024 to Aug 2025' },
-    { icon: '🎪', role: 'Core Team: Fest Organising', org: 'BPDSEU', period: 'University Fest Core Team' }
-  ];
-
-  const leadershipGrid = document.getElementById('leadershipGrid');
-  if (leadershipGrid) {
-    leadershipGrid.innerHTML = leadershipRoles.map((item) => `
-      <div class="lead-card reveal-child" data-cursor="expand">
-        <div class="lead-card__icon">${item.icon}</div>
-        <div>
-          <h3 class="lead-card__role">${item.role}</h3>
-          <div class="lead-card__org">${item.org}</div>
-          <div class="lead-card__period">${item.period}</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
   // ── 16. GITHUB CONTRIBUTION FALLBACK GRID (Pink) ──
   const ghcFallback = document.getElementById('ghcFallback');
   if (ghcFallback) {
