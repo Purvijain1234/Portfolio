@@ -155,12 +155,7 @@
 
     resumeMenu.addEventListener('mouseenter', openMenu);
     resumeMenu.addEventListener('mouseleave', closeMenu);
-    resumeTrigger.addEventListener('click', () => {
-      if (resumeMenu.classList.contains('resume-menu--open')) openResumeModal();
-      else openMenu();
-    });
   }
-  if (openResumeBtnTop) openResumeBtnTop.addEventListener('click', openResumeModal);
   if (resumeModalClose) resumeModalClose.addEventListener('click', closeResumeModal);
   if (resumeModalOverlay) resumeModalOverlay.addEventListener('click', (e) => { if (e.target === resumeModalOverlay) closeResumeModal(); });
   if (printResumeBtn) printResumeBtn.addEventListener('click', () => window.print());
@@ -340,7 +335,7 @@
       title: 'Traffic Sign Prediction AI',
       urlLabel: 'traffic-sign-frontend-9huw.onrender.com',
       demo: 'https://traffic-sign-frontend-9huw.onrender.com/',
-      repo: 'https://github.com/Purvijain1234',
+      repo: 'https://github.com/Purvijain1234/Traffic-Sign-Prediction-LLM',
       tech: ['Python', 'Deep Learning', 'CNNs', 'Transfer Learning', 'Computer Vision', 'LLMs', 'NLP'],
       features: [
         'Trained and benchmarked 4 CNN architectures (ResNet18, MobileNetV2, EfficientNet-B0, custom CNN) on 85 Indian traffic sign classes (4,438 train / 1,288 test images).',

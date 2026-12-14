@@ -455,6 +455,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-md);
   color: var(--text-primary);
+  text-decoration: none;
   z-index: 3;
 }
 .resume-menu__trigger-label { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; }
