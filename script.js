@@ -456,7 +456,7 @@
       title: 'E-Commerce Power BI Dashboard',
       description: 'Business sales performance analytics dashboard in Power BI uncovering revenue trends, top products, and regional insights.',
       tech: ['Power BI', 'Data Analysis', 'Excel'],
-      img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80',
+      img: 'images/ecommerece_dashboard.png',
       repo: 'https://github.com/Purvijain1234/FUTURE_DS_01'
     },
     {
@@ -464,8 +464,16 @@
       title: 'n8n Mini RAG System',
       description: 'Minimal n8n RAG pipeline that embeds user documents, stores vector data, and generates responses using retrieved context.',
       tech: ['n8n', 'RAG', 'GenAI'],
-      img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80',
+      img: 'images/n8n_mini_rag.png',
       repo: 'https://github.com/Purvijain1234/n8n-Mini-RAG-System'
+    },
+    {
+      tagLabel: 'n8n Automation',
+      title: 'WhatsApp News Automation',
+      description: 'Automated n8n workflow fetching daily news headlines, filtering and summarizing updates, and delivering alerts to WhatsApp.',
+      tech: ['n8n', 'GenAI', 'Automation'],
+      img: 'images/whatsaap_news_automation.png',
+      repo: 'https://github.com/Purvijain1234/WhatsApp-News-Automation'
     },
     {
       tagLabel: 'NLP Prediction',
@@ -496,7 +504,7 @@
       title: 'Churn Prediction',
       description: 'Customer retention and churn prediction pipeline identifying at-risk customers using EDA and ML classification.',
       tech: ['Python', 'EDA', 'Scikit-learn'],
-      img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80',
+      img: 'images/churn_prediction.png',
       repo: 'https://github.com/Purvijain1234/Machine-Learning/blob/main/05_ML_Projects/churn_prediction.ipynb'
     },
     {
@@ -504,7 +512,7 @@
       title: 'House Price Prediction',
       description: 'Supervised Linear & Polynomial Regression modeling predicting house prices with MAE, MSE, RMSE, and R² evaluation.',
       tech: ['Python', 'ML', 'Scikit-learn'],
-      img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=700&q=80',
+      img: 'images/house_price_prediction.jpg',
       repo: 'https://github.com/Purvijain1234/Machine-Learning/tree/main/02_Supervised_Learning/Regression/Linear_Regression'
     },
     {
@@ -520,7 +528,7 @@
       title: 'Weather Trend Forecasting',
       description: 'Weather trend forecasting using data preprocessing, EDA, time series analysis, and Linear Regression.',
       tech: ['Python', 'EDA', 'Regression'],
-      img: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=700&q=80',
+      img: 'images/weather.jpg',
       repo: 'https://github.com/Purvijain1234/Weather-Trend-Forecasting'
     },
     {
@@ -536,7 +544,7 @@
       title: 'Zomato Power BI Dashboard',
       description: 'Interactive Power BI dashboard for Zomato restaurant data analysis with KPIs, charts, and regional insights.',
       tech: ['Power BI', 'Data Visualization'],
-      img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80',
+      img: 'images/zomato_dashboard.png',
       repo: 'https://github.com/Purvijain1234/Zomato-PowerBI-dashboard'
     },
     {
@@ -568,7 +576,7 @@
       title: 'AadhaarVista',
       description: 'Python EDA and Power BI dashboards studying Aadhaar enrolment and update dynamics (UIDAI Data Hackathon 2026).',
       tech: ['Python', 'EDA', 'Power BI'],
-      img: 'https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=700&q=80',
+      img: 'images/aadhaarvista_dashboard.png',
       repo: 'https://github.com/Purvijain1234/AadhaarVista'
     }
   ];
@@ -609,6 +617,15 @@
     }, { passive: true });
 
     let isDown = false, startX = 0, scrollStart = 0;
+    let isHovered = false, isTouchPaused = false;
+
+    miniTrack.addEventListener('mouseenter', () => { isHovered = true; });
+    miniTrack.addEventListener('mouseleave', () => { isHovered = false; });
+    miniTrack.addEventListener('focusin', () => { isHovered = true; });
+    miniTrack.addEventListener('focusout', () => { isHovered = false; });
+    miniTrack.addEventListener('touchstart', () => { isTouchPaused = true; }, { passive: true });
+    miniTrack.addEventListener('touchend', () => { setTimeout(() => { isTouchPaused = false; }, 1200); }, { passive: true });
+
     miniTrack.addEventListener('mousedown', (e) => {
       isDown = true;
       startX = e.pageX - miniTrack.offsetLeft;
@@ -621,9 +638,51 @@
       e.preventDefault();
       miniTrack.scrollLeft = scrollStart - ((e.pageX - miniTrack.offsetLeft) - startX) * 1.4;
     });
+
+    const getStepWidth = () => {
+      const card = miniTrack.querySelector('.mini-project-card');
+      return card ? card.offsetWidth + 22 : 317;
+    };
+
+    const advanceCarousel = () => {
+      if (window.innerWidth < 768 || isHovered || isDown || isTouchPaused || document.hidden) return;
+      const maxScroll = miniTrack.scrollWidth - miniTrack.clientWidth;
+      if (maxScroll <= 0) return;
+      if (miniTrack.scrollLeft >= maxScroll - 12) {
+        miniTrack.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        miniTrack.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+      }
+    };
+
+    let autoTimer = setInterval(advanceCarousel, 2500);
+    const resetAutoScroll = () => {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(advanceCarousel, 2500);
+    };
+
+    if (miniArrowLeft) {
+      miniArrowLeft.addEventListener('click', () => {
+        if (miniTrack.scrollLeft <= 10) {
+          miniTrack.scrollTo({ left: miniTrack.scrollWidth, behavior: 'smooth' });
+        } else {
+          miniTrack.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+        }
+        resetAutoScroll();
+      });
+    }
+    if (miniArrowRight) {
+      miniArrowRight.addEventListener('click', () => {
+        const maxScroll = miniTrack.scrollWidth - miniTrack.clientWidth;
+        if (miniTrack.scrollLeft >= maxScroll - 12) {
+          miniTrack.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          miniTrack.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+        }
+        resetAutoScroll();
+      });
+    }
   }
-  if (miniArrowLeft && miniTrack) miniArrowLeft.addEventListener('click', () => miniTrack.scrollBy({ left: -330, behavior: 'smooth' }));
-  if (miniArrowRight && miniTrack) miniArrowRight.addEventListener('click', () => miniTrack.scrollBy({ left: 330, behavior: 'smooth' }));
 
   // ── 13. COMBINED ACHIEVEMENTS & CERTIFICATIONS (Strictly Requested 7 Only) ──
   // const certFolderUrl = 'https://drive.google.com/drive/folders/1UQfBVaLdDl66hGQDGEJ6fHVNQpFzjmjv?usp=sharing';
@@ -636,18 +695,18 @@
   const certFolderUrl7 = 'https://drive.google.com/file/d/1xdy_ltdIWmPEWrZ2SdNHFYKUvfywZ6zC/view?usp=drive_link';
   const achvCerts = [
     { icon: '🎓', title: "CS50's Introduction to AI with Python (CS50AI)", org: 'Harvard University', url: certFolderUrl1 },
-    { icon: '🏆', title: 'Finalist: Delhi AI Grind', org: 'National AI Hackathon', url: certFolderUrl2 },
-    { icon: '💳', title: 'Paytm AI Hackathon', org: 'Hackathon Achievement', url: certFolderUrl3 },
-    { icon: '🌍', title: 'Smart Earth Hackathon Kazakhstan', org: 'International Hackathon', url: certFolderUrl4 },
-    { icon: '💻', title: 'IBM SkillsBuild Hackathon 2026', org: 'IBM SkillsBuild', url: certFolderUrl5 },
     { icon: '🏅', title: 'Top 10: DSA Cohort 1', org: 'Girls Leading Tech', url: certFolderUrl6 },
-    { icon: '📊', title: 'GenAI Powered Data Analysis Job Simulation', org: 'Tata · Forage', url: certFolderUrl7 }
+    { icon: '📊', title: 'GenAI Powered Data Analysis Job Simulation', org: 'Tata · Forage', url: certFolderUrl7 },
+    { icon: '💳', title: 'Finalist: Paytm AI Hackathon', org: 'Hackathon Achievement', url: certFolderUrl3 },
+    { icon: '🏆', title: 'Finalist: Delhi AI Grind', org: 'National AI Hackathon', url: certFolderUrl2 },
+    { icon: '🌍', title: 'Smart Earth Hackathon Kazakhstan', org: 'International Hackathon', url: certFolderUrl4 },
+    { icon: '💻', title: 'IBM SkillsBuild Hackathon 2026', org: 'IBM SkillsBuild', url: certFolderUrl5 }
   ];
 
   const achvCertGrid = document.getElementById('achvCertGrid');
   if (achvCertGrid) {
     achvCertGrid.innerHTML = achvCerts.map((c) => `
-      <a href="${c.url || certFolderUrl}" target="_blank" rel="noopener noreferrer" class="cert-card-v2 reveal-child" data-cursor="expand">
+      <a href="${c.url || certFolderUrl1}" target="_blank" rel="noopener noreferrer" class="cert-card-v2 reveal-child" data-cursor="expand">
         <div class="cert-card-v2__icon">${c.icon}</div>
         <h4 class="cert-card-v2__title">${c.title}</h4>
         <p class="cert-card-v2__org">${c.org}</p>
@@ -656,12 +715,11 @@
     `).join('');
   }
 
-  // ── 15. LEADERSHIP SECTION (Strictly Requested 5 Roles) ──
+  // ── 15. LEADERSHIP SECTION (4 Requested Roles) ──
   const leadershipRoles = [
     { icon: '💼', role: 'Placement Cell Coordinator', org: 'BPDSEU', period: 'Jul 2025 to Present' },
     { icon: '📣', role: 'Social Media Head', org: 'Urja Newsletter', period: 'Jan 2026 to Present' },
     { icon: '📖', role: 'Vice President', org: 'Literary Club, BPDSEU', period: 'Dec 2024 to Aug 2025' },
-    { icon: '🎭', role: 'Treasurer', org: 'Adakari Club', period: 'Campus Club Leadership' },
     { icon: '🎪', role: 'Core Team: Fest Organising', org: 'BPDSEU', period: 'University Fest Core Team' }
   ];
 
