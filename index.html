@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purvi Jain | Artificial Intelligence Developer | AI/ML Portfolio</title>
+  <meta name="description" content="Purvi Jain | Artificial Intelligence Developer &amp; B.Tech AI student at DSEU (9.9 CGPA) specializing in LLMs, RAG, Computer Vision, NLP, and Machine Learning." />
+  <meta name="keywords" content="Purvi Jain, AI Developer, Machine Learning, Deep Learning, LLMs, RAG, Computer Vision, NLP, Portfolio" />
+  <meta name="author" content="Purvi Jain" />
+  <meta name="theme-color" content="#09090b" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="dark-theme-bg" aria-hidden="true">
+    <div class="dark-theme-bg__grid"></div>
+    <div class="dark-theme-bg__orb dark-theme-bg__orb--1"></div>
+    <div class="dark-theme-bg__orb dark-theme-bg__orb--2"></div>
+    <div class="dark-theme-bg__orb dark-theme-bg__orb--3"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__track">
+      <div class="scroll-progress__fill" id="scrollProgressFill"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="nav-container" id="navbar">
+    <a href="#home" class="nav-logo-link" id="navLogo" aria-label="Purvi Jain Home">
+      <div class="logo-mark">
+        <span class="logo-mark__badge">PJ</span>
+        <span class="logo-mark__text">Purvi's <span class="accent">Space</span></span>
+      </div>
+    </a>
+
+    <div class="nav-bar" id="navMenu">
+      <ul>
+        <li><a href="#home" class="nav-link nav-link--active" data-section="home">Home<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#mini-projects" class="nav-link" data-section="mini-projects">Mini Projects<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#learnings" class="nav-link" data-section="learnings">Learnings<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#leadership" class="nav-link" data-section="leadership">Leadership<span class="nav-link__indicator"></span></a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact<span class="nav-link__indicator"></span></a></li>
+      </ul>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Switch Light / Dark Theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+
+      <a href="https://github.com/Purvijain1234" target="_blank" rel="noopener noreferrer" class="git-btn-link" id="navGitBtn">
+        <button class="git-btn" type="button" data-cursor="expand">
+          <svg class="git-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+          <svg class="git-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </a>
+
+      <button class="nav-hamburger" id="navHamburger" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span class="nav-hamburger__line"></span>
+        <span class="nav-hamburger__line"></span>
+        <span class="nav-hamburger__line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="home">
+    <div class="home-content">
+      <h2>Hello</h2>
+      <h1>I'm <b class="gradient-shine">Purvi Jain</b></h1>
+
+      <div class="typing-container" id="typingContainer">
+        <span class="typing-prefix">&lt;</span>
+        <span id="typedRole">Artificial Intelligence Developer</span>
+        <span class="cursor" aria-hidden="true"></span>
+        <span class="typing-prefix">/&gt;</span>
+      </div>
+
+      <p class="home-subtitle">
+        B.Tech in Artificial Intelligence at DSEU (<strong>9.9 CGPA</strong>), building intelligent systems across <strong>LLMs, RAG, Computer Vision, NLP</strong>, and end-to-end ML pipelines.
+      </p>
+
+      <div class="btns">
+        <a href="#contact" class="btn-link">
+          <button class="btn-1" type="button" data-cursor="expand">
+            <span>Let's Talk</span>
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </a>
+
+        <div class="btn-link btn-link--resume">
+          <div class="resume-menu" id="resumeMenu">
+            <div class="resume-menu__ring" aria-hidden="true"></div>
+            <button type="button" class="resume-menu__item resume-menu__item--top" id="openResumeBtnTop" aria-label="View Resume">
+              <span class="resume-menu__item-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm7 1.5V9h4.5M9 13h6m-6 4h6"/></svg>
+              </span>
+              <span class="resume-menu__item-text">Resume</span>
+              <span class="resume-menu__tooltip">View &amp; Print Resume</span>
+            </button>
+
+            <a href="https://github.com/Purvijain1234" target="_blank" rel="noopener noreferrer" class="resume-menu__item resume-menu__item--left" aria-label="GitHub Profile">
+              <span class="resume-menu__item-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </span>
+              <span class="resume-menu__item-text">GitHub</span>
+              <span class="resume-menu__tooltip">42+ Repositories</span>
+            </a>
+
+            <a href="https://linkedin.com/in/purvi-jain-315683326" target="_blank" rel="noopener noreferrer" class="resume-menu__item resume-menu__item--right" aria-label="LinkedIn Profile">
+              <span class="resume-menu__item-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </span>
+              <span class="resume-menu__item-text">LinkedIn</span>
+              <span class="resume-menu__tooltip">Connect on LinkedIn</span>
+            </a>
+
+            <button type="button" class="resume-menu__trigger" id="resumeMenuTrigger" aria-label="View Resume">
+              <span class="resume-menu__trigger-label">View Resume</span>
+              <span class="resume-menu__trigger-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Visual -->
+    <div class="home-img-wrapper">
+      <div class="home-decor home-decor--1 parallax-el" data-speed="0.04" aria-hidden="true"></div>
+      <div class="home-decor home-decor--2 parallax-el" data-speed="0.015" aria-hidden="true"></div>
+      <div class="home-img-glow" aria-hidden="true"></div>
+      <div class="home-img parallax-el" data-speed="0.02">
+        <div class="hero-card">
+          <img src="images/Me.jpeg" alt="Purvi Jain | Artificial Intelligence Developer" class="hero-card__photo" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" class="hero-float-icon hero-float-icon--1" aria-hidden="true" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="" class="hero-float-icon hero-float-icon--2" aria-hidden="true" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" class="hero-float-icon hero-float-icon--3" aria-hidden="true" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" class="hero-float-icon hero-float-icon--4" aria-hidden="true" />
+          <div class="hero-float-chip hero-float-chip--1"><span class="chip-dot"></span>9.9 CGPA</div>
+          <div class="hero-float-chip hero-float-chip--2">LLMs · RAG · CV</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-scroll-indicator" aria-hidden="true">
+      <div class="home-scroll-indicator__mouse">
+        <div class="home-scroll-indicator__wheel"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT + TECH MARQUEE -->
+  <section id="about" class="about-section reveal-section" aria-label="About Me">
+    <div class="about-section__particles" id="aboutParticles" aria-hidden="true"></div>
+    <div class="about-section__radial" aria-hidden="true"></div>
+
+    <div class="about-section__hero reveal-child">
+      <div class="about-profile" id="aboutProfileTilt">
+        <div class="about-profile__frame">
+          <div class="about-profile__ring"></div>
+          <div class="about-profile__pulse"></div>
+          <img src="images/Me.jpeg" alt="Purvi Jain" class="about-profile__img" />
+        </div>
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" class="about-profile__float-icon about-profile__float-icon--1" aria-hidden="true" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="" class="about-profile__float-icon about-profile__float-icon--2" aria-hidden="true" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" class="about-profile__float-icon about-profile__float-icon--3" aria-hidden="true" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" class="about-profile__float-icon about-profile__float-icon--4" aria-hidden="true" />
+      </div>
+
+      <div class="about-section__text">
+        <h2 class="about-section__title">About Me</h2>
+        <p class="about-section__para">
+          I'm <strong>Purvi Jain</strong>, an Artificial Intelligence Developer and B.Tech Artificial Intelligence student at <strong>Delhi Skill and Entrepreneurship University (DSEU)</strong> with a <strong>9.9 CGPA</strong>. I focus on turning research and data into practical, high-impact AI systems.
+        </p>
+        <p class="about-section__para">
+          My hands-on work spans <strong>LLMs, Retrieval-Augmented Generation (RAG), Computer Vision, NLP</strong>, and full-stack ML systems, from benchmarking 4 CNN architectures across 85 Indian traffic sign classes with LLM-assisted interpretation at <strong>NSUT</strong>, to building <strong>ReelFind</strong> (FastAPI + MySQL YouTube recommender) and <strong>RAG Chatbot</strong> (multimodal document Q&amp;A).
+        </p>
+        <p class="about-section__para">
+          During my internship at <strong>CodeVyasa</strong>, I worked on structured corporate leadership datasets and validation pipelines. Beyond code, I serve as Placement Cell Coordinator at BPDSEU, Social Media Head for Urja Newsletter, and am a 5-time hackathon finalist and Top 10 performer in Girls Leading Tech DSA Cohort 1.
+        </p>
+
+        <div class="about-section__stats">
+          <div class="about-section__stat">
+            <span class="about-section__stat-num">9.9</span>
+            <span class="about-section__stat-label">CGPA · DSEU</span>
+          </div>
+          <div class="about-section__stat">
+            <span class="about-section__stat-num">40+</span>
+            <span class="about-section__stat-label">GitHub Repos</span>
+          </div>
+          <div class="about-section__stat">
+            <span class="about-section__stat-num">5×</span>
+            <span class="about-section__stat-label">Hackathon Finalist</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-section__divider" aria-hidden="true">
+      <div class="about-section__divider-line"></div>
+    </div>
+
+    <!-- STACK & WORKFLOW MARQUEE (Only Requested Skills) -->
+    <div id="skills" class="about-section__techwall reveal-child">
+      <div class="about-section__techwall-header">
+        <h3 class="about-section__subtitle">Skills &amp; Tools</h3>
+      </div>
+
+      <div class="about-section__marquee">
+        <div class="about-section__marquee-track about-section__marquee-track--left" id="marqueeRow1"></div>
+      </div>
+
+      <div class="about-section__marquee">
+        <div class="about-section__marquee-track about-section__marquee-track--right" id="marqueeRow2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience" class="vexp-section reveal-section">
+    <div class="vexp-section__bg" aria-hidden="true">
+      <div class="vexp-section__orb vexp-section__orb--1"></div>
+      <div class="vexp-section__orb vexp-section__orb--2"></div>
+    </div>
+
+    <div class="vexp-section__container">
+      <div class="vexp-section__header reveal-child">
+        <h2 class="section__title">
+          Experience
+          <span class="section__title-underline"></span>
+        </h2>
+        <p class="vexp-section__subtitle">
+          From academic AI/ML research in Intelligent Transportation Systems to large-scale corporate data mining.
+        </p>
+      </div>
+
+      <div class="vexp-timeline" id="vexpTimeline">
+        <div class="vexp-timeline__line" id="vexpTimelineLine"></div>
+
+        <!-- Experience 1: CodeVyasa -->
+        <div class="vexp-item vexp-item--left reveal-child">
+          <div class="vexp-item__node">
+            <span class="vexp-item__dot vexp-item__dot--active"></span>
+            <span class="vexp-item__ring" aria-hidden="true"></span>
+          </div>
+          <div class="vexp-card vexp-card--current">
+            <div class="vexp-card__header">
+              <div class="vexp-card__meta">
+                <span class="vexp-card__duration">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Jul 2026 to Aug 2026
+                </span>
+              </div>
+              <h3 class="vexp-card__title">Data Mining Intern</h3>
+              <p class="vexp-card__company">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                CodeVyasa
+              </p>
+              <p class="vexp-card__location">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Remote
+              </p>
+            </div>
+            <p class="vexp-card__summary">
+              Collected and structured 2,500+ leadership records across 1,000+ companies through large-scale data mining, web research, validation, and data cleaning.
+            </p>
+            <button type="button" class="vexp-card__detail-btn" data-exp-index="0">
+              <span>View Details</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Experience 2: NSUT -->
+        <div class="vexp-item vexp-item--right reveal-child">
+          <div class="vexp-item__node">
+            <span class="vexp-item__dot"></span>
+            <span class="vexp-item__ring" aria-hidden="true"></span>
+          </div>
+          <div class="vexp-card">
+            <div class="vexp-card__header">
+              <div class="vexp-card__meta">
+                <span class="vexp-card__duration">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Jun 2026 to Jul 2026
+                </span>
+              </div>
+              <h3 class="vexp-card__title">AI/ML Research Intern</h3>
+              <p class="vexp-card__company">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                Netaji Subhas University of Technology (NSUT)
+              </p>
+              <p class="vexp-card__location">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                New Delhi, India
+              </p>
+            </div>
+            <p class="vexp-card__summary">
+              Conducted a literature review of 10+ research papers on Intelligent Transportation Systems (ITS) and finalized the research problem on LLM-assisted traffic sign interpretation.
+            </p>
+            <button type="button" class="vexp-card__detail-btn" data-exp-index="1">
+              <span>View Details</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I BUILD (Single-Row 6-Card Flexbox) -->
+  <section id="service" class="cap-section reveal-section">
+    <div class="cap-bg" aria-hidden="true">
+      <div class="cap-bg__gradient cap-bg__gradient--1"></div>
+      <div class="cap-bg__gradient cap-bg__gradient--2"></div>
+      <div class="cap-bg__grid"></div>
+    </div>
+
+    <div class="cap-header reveal-child">
+      <h2 class="cap-header__title">What I <span class="cap-header__title-accent">Build</span></h2>
+      <p class="cap-header__subtitle">
+        AI/ML domains, frameworks, and engineering workflows I use to build intelligent applications.
+      </p>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap-card" style="--card-accent: #ec4899;" data-cursor="expand">
+        <div class="cap-card__inner">
+          <span class="cap-card__number">01</span>
+          <div class="cap-card__icon-wrap">
+            <div class="cap-card__icon-ring"></div>
+            <div class="cap-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93"/><path d="M8 6a4 4 0 0 1 8 0"/><path d="M12 18v4M8 22h8"/><rect x="6" y="10" width="12" height="8" rx="2"/><circle cx="10" cy="14" r="1"/><circle cx="14" cy="14" r="1"/></svg>
+            </div>
+          </div>
+          <h4 class="cap-card__title">LLMs, RAG &amp; GenAI</h4>
+          <p class="cap-card__desc">Retrieval-augmented generation pipelines, semantic chunking, and n8n AI automations.</p>
+        </div>
+      </div>
+
+      <div class="cap-card" style="--card-accent: #db2777;" data-cursor="expand">
+        <div class="cap-card__inner">
+          <span class="cap-card__number">02</span>
+          <div class="cap-card__icon-wrap">
+            <div class="cap-card__icon-ring"></div>
+            <div class="cap-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+          </div>
+          <h4 class="cap-card__title">Computer Vision &amp; DL</h4>
+          <p class="cap-card__desc">Benchmarking CNN architectures with TensorFlow and OpenCV for real-time vision tasks.</p>
+        </div>
+      </div>
+
+      <div class="cap-card" style="--card-accent: #f43f5e;" data-cursor="expand">
+        <div class="cap-card__inner">
+          <span class="cap-card__number">03</span>
+          <div class="cap-card__icon-wrap">
+            <div class="cap-card__icon-ring"></div>
+            <div class="cap-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+          </div>
+          <h4 class="cap-card__title">NLP &amp; Text Intelligence</h4>
+          <p class="cap-card__desc">Tokenization, TF-IDF, and embeddings for spam, fake news, and sentiment classification.</p>
+        </div>
+      </div>
+
+      <div class="cap-card" style="--card-accent: #a855f7;" data-cursor="expand">
+        <div class="cap-card__inner">
+          <span class="cap-card__number">04</span>
+          <div class="cap-card__icon-wrap">
+            <div class="cap-card__icon-ring"></div>
+            <div class="cap-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+          </div>
+          <h4 class="cap-card__title">Predictive ML &amp; Recs</h4>
+          <p class="cap-card__desc">Supervised regression, classification, churn prediction, and similarity recommenders.</p>
+        </div>
+      </div>
+
+      <div class="cap-card" style="--card-accent: #ec4899;" data-cursor="expand">
+        <div class="cap-card__inner">
+          <span class="cap-card__number">05</span>
+          <div class="cap-card__icon-wrap">
+            <div class="cap-card__icon-ring"></div>
+            <div class="cap-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="2" r="2"/><circle cx="6" cy="12" r="2"/></svg>
+            </div>
+          </div>
+          <h4 class="cap-card__title">Data Analysis &amp; BI</h4>
+          <p class="cap-card__desc">EDA, data cleaning, and interactive Power BI dashboards with Pandas and Seaborn.</p>
+        </div>
+      </div>
+
+      <div class="cap-card" style="--card-accent: #db2777;" data-cursor="expand">
+        <div class="cap-card__inner">
+          <span class="cap-card__number">06</span>
+          <div class="cap-card__icon-wrap">
+            <div class="cap-card__icon-ring"></div>
+            <div class="cap-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8l3 3-3 3M13 14h4"/></svg>
+            </div>
+          </div>
+          <h4 class="cap-card__title">Full-Stack AI APIs</h4>
+          <p class="cap-card__desc">FastAPI REST backends, MySQL caching, and responsive React.js &amp; JS web apps.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-cta-wrap">
+      <a href="#contact" class="cap-cta" data-cursor="expand">
+        <span class="cap-cta__text">Let's Collaborate</span>
+        <span class="cap-cta__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS SECTION (Live Iframes like Reference Portfolio 2) -->
+  <section id="projects" class="projects-section reveal-section">
+    <div class="projects-section__bg-shapes" aria-hidden="true">
+      <div class="projects-section__bg-shape projects-section__bg-shape--1"></div>
+      <div class="projects-section__bg-shape projects-section__bg-shape--2"></div>
+    </div>
+
+    <div class="projects-section__container">
+      <div class="projects-section__header reveal-child">
+        <h2 class="projects-section__title">
+          Featured Projects
+          <span class="projects-section__title-underline"></span>
+        </h2>
+        <p class="projects-section__description">
+          Live deployed AI, RAG, Computer Vision, Recommendation, and Web applications. Interact directly inside the previews below.
+        </p>
+      </div>
+
+      <div class="projects-section__timeline" id="projectsTimeline" aria-hidden="true"></div>
+      <div class="projects-section__grid" id="featuredProjectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- MINI PROJECTS (Combined Section: Front Row + Carousel) -->
+  <section id="mini-projects" class="mini-projects-section reveal-section">
+    <div class="mini-projects-bg" aria-hidden="true">
+      <div class="mini-projects-blob mini-projects-blob-1"></div>
+      <div class="mini-projects-blob mini-projects-blob-2"></div>
+    </div>
+
+    <div class="mini-projects-header reveal-child">
+      <h2 class="section__title">
+        Mini Projects
+        <span class="section__title-underline"></span>
+      </h2>
+      <p class="mini-projects-subtitle">
+        Prediction models, Power BI dashboards, n8n workflows, EDA, NLP, and Computer Vision projects.
+      </p>
+    </div>
+
+    <!-- Unified Carousel for All Mini Projects -->
+    <div class="mini-projects-scroll-wrapper">
+      <div class="mini-projects-fade mini-projects-fade-left" aria-hidden="true"></div>
+      <div class="mini-projects-fade mini-projects-fade-right" aria-hidden="true"></div>
+
+      <button type="button" class="mini-projects-arrow mini-projects-arrow-left" id="miniArrowLeft" aria-label="Scroll left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" class="mini-projects-arrow mini-projects-arrow-right" id="miniArrowRight" aria-label="Scroll right">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+      </button>
+
+      <div class="mini-projects-track" id="miniProjectsTrack"></div>
+    </div>
+
+    <div class="mini-projects-progress-wrapper">
+      <div class="mini-projects-progress-track">
+        <div class="mini-projects-progress-bar" id="miniProgressBar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GITHUB LEARNING REPOSITORIES (1D Single-Row Flexbox: DA, ML, NLP, DSA) -->
+  <section id="learnings" class="learnings-section reveal-section">
+    <div class="learnings-section__container">
+      <div class="learnings-section__header reveal-child">
+        <h2 class="section__title">
+          Learning Repositories
+          <span class="section__title-underline"></span>
+        </h2>
+        <p class="learnings-section__subtitle">
+          Structured GitHub repositories documenting Data Analysis, Machine Learning, NLP, and DSA in C++.
+        </p>
+      </div>
+
+      <div class="learnings-grid" id="learningsGrid"></div>
+    </div>
+  </section>
+
+  <!-- COMBINED ACHIEVEMENTS, CERTIFICATIONS & CODING PROFILES -->
+  <section id="achievements" class="achv reveal-section" aria-label="Achievements and Certifications">
+    <div class="achv__bg" aria-hidden="true">
+      <div class="achv__blob" style="width:300px;height:300px;top:5%;left:-5%;"></div>
+      <div class="achv__blob" style="width:250px;height:250px;top:40%;right:-8%;animation-delay:4s;"></div>
+      <div class="achv__gridlines"></div>
+    </div>
+
+    <div class="achv__container">
+      <div class="achv__header reveal-child">
+        <h2 class="section__title">
+          Achievements &amp; Certifications
+          <span class="section__title-underline"></span>
+        </h2>
+        <p class="achv__subtitle">
+          Hackathon finals, verified certifications, competitive coding profiles, and GitHub activity.
+        </p>
+      </div>
+
+      <!-- 7 Requested Achievements & Certifications (Unified Section with Certificate Folder Link) -->
+      <div class="cert-grid-7" id="achvCertGrid"></div>
+
+      <!-- GitHub Contribution Activity (Pink Theme) -->
+      <div class="ghc reveal-child">
+        <div class="ghc__header">
+          <div class="ghc__title-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <h3 class="ghc__title">GitHub Activity | @Purvijain1234</h3>
+          </div>
+          <a href="https://github.com/Purvijain1234" target="_blank" rel="noopener noreferrer" class="ghc__link">42 Public Repositories →</a>
+        </div>
+        <div class="ghc__svg-container">
+          <img src="https://ghchart.rshah.org/ec4899/Purvijain1234" alt="Purvi Jain GitHub contribution graph" class="ghc__svg" onerror="this.style.display='none'; document.getElementById('ghcFallback').style.display='grid';" />
+          <div id="ghcFallback" class="ghc__fallback" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Coding Profiles & Metrics Row (Fixed Icons, Contrast & 5x Finalist) -->
+      <div class="achv__profiles-row">
+        <!-- Left: Codolio-style Profile Card -->
+        <div class="codolio reveal-child" data-tilt>
+          <div class="codolio__card">
+            <div class="codolio__top">
+              <span class="codolio__brand"><span class="accent">Codolio</span> Card</span>
+              <span class="codolio__verified">✔ Verified</span>
+            </div>
+            <div class="codolio__avatar-wrap">
+              <img src="images/Me.jpeg" alt="Purvi Jain" class="codolio__avatar" />
+            </div>
+            <h4 class="codolio__name">PURVI JAIN</h4>
+            <span class="codolio__handle">@PurviCodes</span>
+            <div class="codolio__mini-stats">
+              <div>
+                <span class="codolio__mini-val">165+</span>
+                <span class="codolio__mini-lbl">Questions Solved</span>
+              </div>
+              <div>
+                <span class="codolio__mini-val">110+</span>
+                <span class="codolio__mini-lbl">Active Days</span>
+              </div>
+            </div>
+            <a href="https://leetcode.com/u/PurviCodes" target="_blank" rel="noopener noreferrer" class="codolio__btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              View Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Coding Profiles + Stat Cards -->
+        <div class="profiles-right-col">
+          <div class="cp reveal-child">
+            <h4 class="cp__title">Coding Profiles</h4>
+            <div class="cp__grid">
+              <a href="https://leetcode.com/u/PurviCodes" target="_blank" rel="noopener noreferrer" class="cp__item" style="--cp-color: #FFA116;">
+                <div class="cp__icon">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+                  <div class="cp__ripple" aria-hidden="true"></div>
+                </div>
+                <span class="cp__name">LeetCode</span>
+                <span class="cp__sub">@PurviCodes</span>
+              </a>
+
+              <a href="https://github.com/Purvijain1234" target="_blank" rel="noopener noreferrer" class="cp__item" style="--cp-color: #ec4899;">
+                <div class="cp__icon">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <div class="cp__ripple" aria-hidden="true"></div>
+                </div>
+                <span class="cp__name">GitHub</span>
+                <span class="cp__sub">@Purvijain1234</span>
+              </a>
+
+              <a href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2" target="_blank" rel="noopener noreferrer" class="cp__item" style="--cp-color: #e11d48;">
+                <div class="cp__icon">
+                  <span class="cp__svg-text">TUF+</span>
+                  <div class="cp__ripple" aria-hidden="true"></div>
+                </div>
+                <span class="cp__name">TUF+ DSA</span>
+                <span class="cp__sub">Striver A2Z</span>
+              </a>
+
+              <a href="https://www.codechef.com/users/purvi_codes27" target="_blank" rel="noopener noreferrer" class="cp__item" style="--cp-color: #9333ea;">
+                <div class="cp__icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+                  <div class="cp__ripple" aria-hidden="true"></div>
+                </div>
+                <span class="cp__name">CodeChef</span>
+                <span class="cp__sub">@purvi_codes27</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ast reveal-child">
+            <div class="ast__grid">
+              <div class="ast__card" style="--ast-color: #ec4899;">
+                <div class="ast__icon" style="color:#ec4899;background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.22);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                </div>
+                <span class="ast__num">165+</span>
+                <span class="ast__label">DSA Problems Solved</span>
+              </div>
+
+              <div class="ast__card" style="--ast-color: #f43f5e;">
+                <div class="ast__icon" style="color:#f43f5e;background:rgba(244,63,94,0.12);border-color:rgba(244,63,94,0.22);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                </div>
+                <span class="ast__num">5×</span>
+                <span class="ast__label">Hackathon Finalist</span>
+              </div>
+
+              <div class="ast__card" style="--ast-color: #db2777;">
+                <div class="ast__icon" style="color:#db2777;background:rgba(219,39,119,0.12);border-color:rgba(219,39,119,0.22);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 2 1 3.5 2.5 5L12 13l1.5-2C15 9.5 16 8 16 6a4 4 0 0 0-4-4z"/><path d="M12 13v9"/><path d="m5 19 3.5-2L12 19l3.5-2L19 19"/></svg>
+                </div>
+                <span class="ast__num">25+</span>
+                <span class="ast__label">AI &amp; ML Projects</span>
+              </div>
+
+              <div class="ast__card" style="--ast-color: #a855f7;">
+                <div class="ast__icon" style="color:#a855f7;background:rgba(168,85,247,0.12);border-color:rgba(168,85,247,0.22);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <span class="ast__num">9.9</span>
+                <span class="ast__label">B.Tech AI CGPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED LEADERSHIP SECTION (5 Requested Roles, Academic Background Removed) -->
+  <section id="leadership" class="leadership-section reveal-section">
+    <div class="leadership-container">
+      <div class="leadership-header reveal-child">
+        <h2 class="section__title">
+          Leadership &amp; Campus Roles
+          <span class="section__title-underline"></span>
+        </h2>
+        <p class="leadership-subtitle">
+          Driving placements, campus media, cultural clubs, and university-wide fests at BPDSEU.
+        </p>
+      </div>
+
+      <div class="leadership-grid" id="leadershipGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION (No Footer Below) -->
+  <section id="contact" class="cs-section reveal-section">
+    <div class="cs-bg" aria-hidden="true">
+      <div class="cs-bg__gradient cs-bg__gradient--1"></div>
+      <div class="cs-bg__gradient cs-bg__gradient--2"></div>
+      <div class="cs-bg__grid"></div>
+    </div>
+
+    <div class="cs-header reveal-child">
+      <h2 class="cs-header__title">Get In <span class="cs-header__title-accent">Touch</span></h2>
+      <div class="cs-header__underline"></div>
+      <p class="cs-header__subtitle">
+        Open to AI/ML internships, research collaborations, and full-stack ML builds. Let's build something smart together.
+      </p>
+    </div>
+
+    <div class="cs-layout">
+      <div class="cs-info-col reveal-child">
+        <div class="cs-social">
+          <div class="cs-social__grid">
+            <a href="https://github.com/Purvijain1234" class="cs-social__item" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub Profile">
+              <div class="cs-social__icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <span class="cs-social__tooltip">GitHub Profile</span>
+            </a>
+
+            <a href="https://linkedin.com/in/purvi-jain-315683326" class="cs-social__item" target="_blank" rel="noopener noreferrer" data-tooltip="LinkedIn Profile">
+              <div class="cs-social__icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+              <span class="cs-social__tooltip">LinkedIn Profile</span>
+            </a>
+
+            <a href="https://leetcode.com/u/PurviCodes" class="cs-social__item" target="_blank" rel="noopener noreferrer" data-tooltip="LeetCode Profile">
+              <div class="cs-social__icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+              </div>
+              <span class="cs-social__tooltip">LeetCode Profile</span>
+            </a>
+
+            <a href="https://www.codechef.com/users/purvi_codes27" class="cs-social__item" target="_blank" rel="noopener noreferrer" data-tooltip="CodeChef Profile">
+              <div class="cs-social__icon">
+                <span style="font-weight:800;font-size:13px;">CC</span>
+              </div>
+              <span class="cs-social__tooltip">CodeChef Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="mailto:purvijain2708@gmail.com" class="cs-info-card__link">
+          <div class="cs-info-card">
+            <div class="cs-info-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="cs-info-card__text">
+              <span class="cs-info-card__label">Email</span>
+              <span class="cs-info-card__value">purvijain2708@gmail.com</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="cs-info-card">
+          <div class="cs-info-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="cs-info-card__text">
+            <span class="cs-info-card__label">Location</span>
+            <span class="cs-info-card__value">New Delhi, India · DSEU</span>
+          </div>
+        </div>
+
+        <a href="tel:+919250555614" class="cs-info-card__link">
+          <div class="cs-info-card">
+            <div class="cs-info-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="cs-info-card__text">
+              <span class="cs-info-card__label">Phone</span>
+              <span class="cs-info-card__value">+91 92505 55614</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="cs-form-col reveal-child">
+        <div class="cs-form-card">
+          <div id="contactAlert" class="cs-alert" style="display:none;">
+            <div class="cs-alert__content">
+              <span class="cs-alert__title">Opening Email Client!</span>
+              <span class="cs-alert__text">Your message is pre-filled for purvijain2708@gmail.com.</span>
+            </div>
+          </div>
+          <form id="contactForm">
+            <div class="cs-form__row">
+              <div class="cs-form-input cs-floating-label">
+                <input type="text" name="contact_name" id="csName" required placeholder=" " />
+                <label for="csName">Your Name</label>
+              </div>
+              <div class="cs-form-input cs-floating-label">
+                <input type="email" name="contact_email" id="csEmail" required placeholder=" " />
+                <label for="csEmail">Your Email</label>
+              </div>
+            </div>
+            <div class="cs-form-input cs-floating-label">
+              <textarea name="contact_message" id="csMessage" required placeholder=" "></textarea>
+              <label for="csMessage">Message</label>
+            </div>
+            <button type="submit" class="cs-send-btn" data-cursor="expand">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE DETAILS MODAL -->
+  <div class="hexp-popup-overlay" id="expModalOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div class="hexp-popup" id="expModalCard">
+      <button type="button" class="hexp-popup__close" id="expModalClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="hexp-popup__content" id="expModalBody"></div>
+    </div>
+  </div>
+
+  <!-- RESUME PREVIEW MODAL -->
+  <div class="hexp-popup-overlay" id="resumeModalOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="hexp-popup resume-modal-popup" id="resumeModalCard">
+      <button type="button" class="hexp-popup__close" id="resumeModalClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="hexp-popup__content resume-modal-content">
+        <div class="resume-modal-header">
+          <div>
+            <h3 id="resumeModalTitle" class="hexp-popup__title">Purvi Jain | Resume</h3>
+            <p class="resume-modal-sub">Artificial Intelligence Developer · +91 9250555614 · purvijain2708@gmail.com</p>
+          </div>
+          <button type="button" class="project-card__btn project-card__btn--primary" id="printResumeBtn">
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+
+        <div class="resume-sheet">
+          <div class="resume-block">
+            <h4>Experience</h4>
+            <p><strong>Data Mining Intern, CodeVyasa (Remote)</strong> (Jul 2026 to Aug 2026): Collected &amp; structured 2,500+ leadership records across 1,000+ companies; performed data validation, cleaning, and quality checks.</p>
+            <p><strong>AI/ML Research Intern, Netaji Subhas University of Technology (NSUT)</strong> (Jun 2026 to Jul 2026): Reviewed 10+ research papers on Intelligent Transportation Systems (ITS); finalized research on LLM-assisted traffic sign interpretation.</p>
+          </div>
+          <div class="resume-block">
+            <h4>Key Projects</h4>
+            <p><strong>Traffic Sign Prediction AI</strong>: Benchmarked 4 CNN architectures (ResNet18 87.58% acc / 72.25% macro F1) across 85 Indian traffic sign classes + LLM metadata reasoning + live web app.</p>
+            <p><strong>ReelFind | YouTube Video Recommendation System</strong>: FastAPI + MySQL + Scikit-learn HashingVectorizer cosine similarity recommender with YouTube Data API v3 and interactions logging.</p>
+            <p><strong>UniGuide AI | RAG Chatbot</strong>: RAG assistant over PDF/JPG/PNG using 1,200-token chunks, 250-token overlap, Hugging Face BGE embeddings, and Ollama (Llama 3.2).</p>
+            <p><strong>Mishu Fun Toy Website</strong>: Live promotional e-commerce storefront with product categorization and Supabase-backed enquiry management.</p>
+          </div>
+          <div class="resume-block">
+            <h4>Technical Skills</h4>
+            <p>Python, C, C++, ML, DL, CV, NLP, LLM, RAG, GenAI, Pandas, NumPy, Matplotlib, Scikit-learn, Seaborn, TensorFlow, Excel, Power BI, EDA, Data Analysis, Data Visualization, DSA, HTML, CSS, JavaScript, Git, n8n, Canva, Figma, MySQL, FastAPI, REST API, React.js</p>
+          </div>
+          <div class="resume-block">
+            <h4>Achievements, Certifications &amp; Leadership</h4>
+            <p>CS50's Introduction to AI with Python (Harvard) · Finalist, Delhi AI Grind · Paytm AI Hackathon · Smart Earth Hackathon Kazakhstan · IBM SkillsBuild Hackathon 2026 · Top 10, DSA Cohort 1 · Tata Forage GenAI Powered Data Analysis Job Simulation</p>
+            <p>Placement Cell Coordinator (BPDSEU) · Social Media Head (Urja Newsletter) · Vice President (Literary Club, BPDSEU) · Treasurer (Adakari Club) · Core Team (Fest Organising, BPDSEU)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
