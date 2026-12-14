@@ -1524,38 +1524,246 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
     justify-content: center;
     z-index: 10000;
   }
-  .nav-bar.nav-bar--mobile-open ul { flex-direction: column; gap: 10px; align-items: center; }
-  .nav-bar.nav-bar--mobile-open .nav-link { font-size: 20px; padding: 12px 32px; }
+  .nav-bar.nav-bar--mobile-open ul { flex-direction: column; gap: 8px; align-items: center; }
+  .nav-bar.nav-bar--mobile-open .nav-link { font-size: 18px; padding: 10px 28px; }
   .nav-hamburger { display: flex; }
   .git-btn-link { display: none; }
 
-  .home { flex-direction: column; text-align: center; padding: 110px 24px 70px; }
+  .home { flex-direction: column; text-align: center; padding: 105px 24px 64px; gap: 36px; min-height: auto; }
   .home-content { text-align: center; }
   .home-subtitle { margin-left: auto; margin-right: auto; }
   .btns, .typing-container { justify-content: center; }
+  .home-scroll-indicator { display: none; }
 
-  .about-section__hero { flex-direction: column; text-align: center; gap: 36px; }
+  .about-section__hero { flex-direction: column; text-align: center; gap: 32px; }
   .about-section__stats { justify-content: center; }
 
+  .cap-grid { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
+  .cap-card { flex: 1 1 calc(33.333% - 14px); min-width: 210px; }
+
   .projects-section__timeline, .project-card__connector { display: none; }
-  .project-card, .project-card--reversed { flex-direction: column; gap: 24px; }
+  .project-card, .project-card--reversed { flex-direction: column; gap: 22px; }
   .project-card__image-wrapper, .project-card__content { flex: none; width: 100%; }
+
+  .learnings-grid { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
+  .learning-card { flex: 1 1 calc(50% - 12px); min-width: 260px; }
 
   .achv__profiles-row, .cs-layout { grid-template-columns: 1fr; }
   .cp__grid, .ast__grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media screen and (max-width: 680px) {
-  .nav-container { padding: 10px 16px; }
-  .about-section, .cap-section, .cs-section { padding: 60px 18px; }
-  .vexp-timeline__line { left: 16px; transform: none; }
-  .vexp-item--left, .vexp-item--right { padding-left: 48px; padding-right: 0; justify-content: flex-start; }
-  .vexp-item__node { left: 16px; }
-  .mini-projects-scroll-wrapper { padding: 0 16px; }
+  .nav-container { top: 8px; padding: 6px 14px; }
+  .logo-mark { padding: 4px 11px 4px 4px; gap: 6px; }
+  .logo-mark__badge { width: 28px; height: 28px; font-size: 11px; }
+  .logo-mark__text { font-size: 13.5px; }
+  .theme-toggle-btn { width: 35px; height: 35px; }
+  .nav-hamburger { padding: 8px; gap: 4px; }
+  .nav-hamburger__line { width: 19px; height: 2px; }
+
+  /* Shared Section Sizing on Phone */
+  .section__title,
+  .cap-header__title,
+  .projects-section__title,
+  .cs-header__title,
+  .about-section__title { font-size: 25px; margin-bottom: 10px; }
+  .about-section__subtitle { font-size: 21px; }
+  .vexp-section__subtitle,
+  .cap-header__subtitle,
+  .projects-section__description,
+  .mini-projects-subtitle,
+  .learnings-section__subtitle,
+  .achv__subtitle,
+  .leadership-subtitle,
+  .cs-header__subtitle { font-size: 13.5px; line-height: 1.55; }
+
+  /* Hero on Phone */
+  .home { padding: 88px 16px 48px; gap: 28px; }
+  .home-content h2 { font-size: 24px; }
+  .home-content h1 { font-size: 32px; margin-bottom: 6px; }
+  .typing-container { font-size: 15px; }
+  .home-subtitle { font-size: 13.5px; margin-top: 10px; line-height: 1.6; }
+  .btns { gap: 10px; margin-top: 18px; }
+  .btns .btn-1 { height: 42px; padding: 0 20px; font-size: 13px; border-radius: 12px; }
+  .resume-menu { width: 175px; height: 92px; --radius: 48px; --anchor-x: 146px; --anchor-y: 46px; }
+  .resume-menu__trigger { width: 164px; height: 42px; padding: 3px 3px 3px 14px; }
+  .resume-menu__trigger-label { font-size: 12px; }
+  .resume-menu__trigger-circle { width: 34px; height: 34px; }
+  .resume-menu__item { width: 50px; height: 50px; margin-left: -25px; margin-top: -25px; }
+  .resume-menu__item-text { font-size: 8px; }
+
+  .home-img-wrapper { width: 250px; height: 290px; }
+  .hero-card { width: 222px; height: 268px; border-radius: 22px; padding: 6px; }
+  .hero-card__photo { border-radius: 17px; }
+  .hero-float-icon { width: 30px; height: 30px; padding: 4px; border-radius: 9px; }
+  .hero-float-icon--1 { top: 10px; right: -10px; }
+  .hero-float-icon--2 { bottom: 22px; right: -10px; }
+  .hero-float-icon--3 { bottom: 54px; left: -10px; }
+  .hero-float-icon--4 { top: 48px; left: -10px; }
+  .hero-float-chip { font-size: 10.5px; padding: 4px 10px; }
+  .hero-float-chip--1 { top: -10px; left: 12px; }
+  .hero-float-chip--2 { bottom: -10px; right: 12px; }
+
+  /* About & Skills Marquee on Phone */
+  .about-section { padding: 52px 16px 46px; }
+  .about-profile { width: 196px; height: 196px; }
+  .about-profile__frame { width: 168px; height: 168px; }
+  .about-profile__float-icon { width: 28px; height: 28px; padding: 4px; }
+  .about-section__para { font-size: 13.5px; line-height: 1.65; margin-bottom: 10px; }
+  .about-section__stats { gap: 18px; margin-top: 18px; padding-top: 16px; }
+  .about-section__stat-num { font-size: 22px; }
+  .about-section__stat-label { font-size: 11px; }
+  .about-section__divider { margin: 36px auto; }
+  .about-section__techwall-header { margin-bottom: 16px; }
+  .skill-card { width: 84px; min-width: 84px; height: 84px; padding: 10px 6px; border-radius: 14px; gap: 5px; }
+  .skill-card__icon { width: 28px; height: 28px; font-size: 19px; }
+  .skill-card__name { font-size: 10px; }
+
+  /* Experience on Phone */
+  .vexp-section { padding: 48px 0 56px; }
+  .vexp-section__container { padding: 0 16px; }
+  .vexp-section__header { margin-bottom: 30px; }
+  .vexp-timeline__line { left: 10px; transform: none; }
+  .vexp-item { margin-bottom: 24px; }
+  .vexp-item--left, .vexp-item--right { padding-left: 34px; padding-right: 0; justify-content: flex-start; }
+  .vexp-item__node { left: 10px; top: 22px; }
+  .vexp-item__dot { width: 13px; height: 13px; }
+  .vexp-item__ring { width: 24px; height: 24px; }
+  .vexp-card { padding: 18px 16px; border-radius: 16px; }
+  .vexp-card__title { font-size: 15.5px; }
+  .vexp-card__company { font-size: 13px; }
+  .vexp-card__summary { font-size: 12.5px; margin-bottom: 12px; }
+
+  /* What I Build on Phone (2-per-row compact grid) */
+  .cap-section { padding: 48px 14px 44px; }
+  .cap-header { margin-bottom: 26px; }
+  .cap-grid { gap: 10px; padding: 4px 0; }
+  .cap-card { flex: 1 1 calc(50% - 6px); min-width: 145px; }
+  .cap-card__inner { padding: 16px 13px; border-radius: 16px; gap: 8px; }
+  .cap-card__icon-wrap { width: 38px; height: 38px; }
+  .cap-card__icon svg { width: 18px; height: 18px; }
+  .cap-card__title { font-size: 13px; }
+  .cap-card__desc { font-size: 11.5px; line-height: 1.45; }
+  .cap-cta-wrap { margin-top: 26px; }
+  .cap-cta { padding: 11px 24px; font-size: 13.5px; border-radius: 12px; }
+
+  /* Featured Projects on Phone */
+  .projects-section { padding: 50px 0 56px; }
+  .projects-section__container { padding: 0 16px; }
+  .projects-section__header { margin-bottom: 32px; }
+  .projects-section__grid { gap: 38px; }
+  .project-card__device-frame { border-radius: 14px; }
+  .project-card__device-bar { padding: 8px 10px; gap: 5px; }
+  .project-card__device-circle { width: 9px; height: 9px; }
+  .project-card__device-url { font-size: 10px; padding: 2px 7px; }
+  .project-card__device-open { font-size: 10px; padding: 2px 7px; }
+  .project-card__badge { font-size: 11px; padding: 4px 11px; margin-bottom: 10px; }
+  .project-card__title { font-size: 18px; margin-bottom: 10px; }
+  .project-card__tech { gap: 5px; margin-bottom: 12px; }
+  .project-card__tech-tag { font-size: 10.5px; padding: 3px 8px; }
+  .project-card__feature { font-size: 12.5px; line-height: 1.55; margin-bottom: 6px; }
+  .project-card__actions { gap: 8px; }
+  .project-card__btn { padding: 9px 14px; font-size: 12.5px; border-radius: 10px; }
+
+  /* Mini Projects Carousel on Phone */
+  .mini-projects-section { padding: 50px 0 46px; }
+  .mini-projects-header { margin-bottom: 20px; padding: 0 16px; }
+  .mini-projects-scroll-wrapper { padding: 0 14px; }
   .mini-projects-arrow, .mini-projects-fade { display: none; }
-  .mini-projects-progress-wrapper { padding: 0 24px; }
-  .cs-form__row { grid-template-columns: 1fr; }
+  .mini-project-card { flex: 0 0 232px; min-width: 232px; border-radius: 16px; }
+  .mini-card-thumbnail { height: 132px; }
+  .mini-card-overlay { opacity: 1; background: linear-gradient(180deg, transparent 45%, rgba(15, 23, 42, 0.78)); padding: 10px; }
+  .mini-card-btn { font-size: 11px; padding: 5px 11px; }
+  .mini-card-content { padding: 12px 13px 14px; }
+  .mini-card-category { font-size: 9.5px; }
+  .mini-card-title { font-size: 0.9rem; margin-bottom: 5px; }
+  .mini-card-desc { font-size: 0.76rem; margin-bottom: 10px; line-height: 1.45; }
+  .mini-card-tag { font-size: 0.64rem; padding: 2px 8px; }
+  .mini-projects-progress-wrapper { padding: 0 20px; margin-top: 8px; }
+
+  /* Learning Repositories on Phone */
+  .learnings-section { padding: 48px 0 54px; }
+  .learnings-section__container { padding: 0 16px; }
+  .learnings-section__header { margin-bottom: 26px; }
+  .learnings-grid { gap: 12px; }
+  .learning-card { flex: 1 1 100%; min-width: 0; padding: 18px; border-radius: 16px; gap: 10px; }
+  .learning-card__icon { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; }
+  .learning-card__title { font-size: 15.5px; }
+  .learning-card__desc { font-size: 12.5px; }
+
+  /* Achievements, Certifications & Coding Profiles on Phone */
+  .achv { padding: 48px 0 36px; }
+  .achv__container { padding: 0 16px; }
+  .achv__header { margin-bottom: 28px; }
+  .cert-grid-7 { gap: 10px; margin-bottom: 28px; }
+  .cert-card-v2 { flex: 1 1 calc(50% - 6px); max-width: none; min-width: 140px; padding: 15px 11px; border-radius: 16px; }
+  .cert-card-v2__icon { width: 40px; height: 40px; font-size: 18px; border-radius: 12px; margin-bottom: 10px; }
+  .cert-card-v2__title { font-size: 12.5px; }
+  .cert-card-v2__org { font-size: 11px; margin-bottom: 10px; }
+  .cert-card-v2__btn { font-size: 10.5px; padding: 4px 9px; }
+
+  .ghc { padding: 16px 14px; border-radius: 16px; margin-bottom: 24px; }
+  .ghc__title { font-size: 14px; }
+  .ghc__link { font-size: 11.5px; }
+  .ghc__svg { min-width: 480px; }
+
+  .achv__profiles-row { gap: 18px; }
+  .codolio__card { padding: 18px 16px; border-radius: 18px; }
+  .codolio__avatar-wrap { width: 74px; height: 74px; }
+  .codolio__name { font-size: 15px; }
+  .codolio__mini-val { font-size: 18px; }
+  .cp__title { font-size: 15px; margin-bottom: 10px; }
+  .cp__grid, .ast__grid { gap: 10px; }
+  .cp__item { padding: 13px 8px; border-radius: 14px; }
+  .cp__icon { width: 38px; height: 38px; }
+  .cp__icon svg { width: 20px; height: 20px; }
+  .cp__name { font-size: 12px; }
+  .cp__sub { font-size: 9.5px; }
+  .ast__card { padding: 14px 10px; border-radius: 14px; }
+  .ast__icon { width: 36px; height: 36px; margin-bottom: 8px; }
+  .ast__icon svg { width: 18px; height: 18px; }
+  .ast__num { font-size: 20px; }
+  .ast__label { font-size: 10.5px; }
+
+  /* Leadership on Phone */
+  .leadership-section { padding: 46px 0 50px; }
+  .leadership-container { padding: 0 16px; }
+  .leadership-header { margin-bottom: 26px; }
+  .leadership-grid { gap: 12px; }
+  .lead-card { flex: 1 1 100%; max-width: 100%; padding: 16px; border-radius: 16px; gap: 12px; }
+  .lead-card__icon { width: 40px; height: 40px; font-size: 18px; border-radius: 12px; }
+  .lead-card__role { font-size: 14px; }
+  .lead-card__org { font-size: 12px; }
+  .lead-card__period { font-size: 10.5px; }
+
+  /* Contact on Phone */
+  .cs-section { padding: 46px 16px 64px; }
+  .cs-header { margin-bottom: 28px; }
+  .cs-layout { gap: 20px; }
+  .cs-social { padding: 10px; border-radius: 15px; }
+  .cs-social__grid { gap: 10px; }
+  .cs-social__icon { width: 42px; height: 42px; }
+  .cs-social__icon svg { width: 18px; height: 18px; }
+  .cs-info-card { padding: 12px; gap: 12px; border-radius: 15px; }
+  .cs-info-card__icon { width: 40px; height: 40px; border-radius: 12px; }
+  .cs-info-card__value { font-size: 12.5px; }
+  .cs-form-card { padding: 20px 16px; border-radius: 18px; }
+  .cs-form-card form { gap: 16px; }
+  .cs-form__row { grid-template-columns: 1fr; gap: 14px; }
+  .cs-form-input input { height: 44px; font-size: 13px; }
+  .cs-form-card textarea { height: 112px; font-size: 13px; }
+  .cs-send-btn { width: 100%; justify-content: center; height: 44px; font-size: 13.5px; }
+
+  /* Modals & Misc on Phone */
+  .hexp-popup__content { padding: 20px 16px; }
+  .hexp-popup__title { font-size: 18px; }
   .scroll-progress, .cursor-glow { display: none; }
+}
+
+@media screen and (max-width: 390px) {
+  .cap-card { flex: 1 1 100%; }
+  .cert-card-v2 { flex: 1 1 100%; }
+  .home-content h1 { font-size: 28px; }
 }
 
 @media print {
