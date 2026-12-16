@@ -726,14 +726,14 @@
     { icon: '📊', title: 'GenAI Powered Data Analysis Job Simulation', org: 'Tata · Forage', url: certFolderUrl7 },
     { icon: '💳', title: 'Finalist: Paytm AI Hackathon', org: 'Hackathon Achievement', url: certFolderUrl3 },
     { icon: '🏆', title: 'Finalist: Delhi AI Grind', org: 'National AI Hackathon', url: certFolderUrl2 },
-    { icon: '🌍', title: 'Smart Earth Hackathon Kazakhstan', org: 'International Hackathon', url: certFolderUrl4 },
+    { icon: '🌍', title: 'Smart Earth Hackathon Kazakhstan', org: 'International Hackathon', url: certFolderUrl4, hideOnMobile: true },
     { icon: '💻', title: 'IBM SkillsBuild Hackathon 2026', org: 'IBM SkillsBuild', url: certFolderUrl5 }
   ];
 
   const achvCertGrid = document.getElementById('achvCertGrid');
   if (achvCertGrid) {
     achvCertGrid.innerHTML = achvCerts.map((c) => `
-      <a href="${c.url || certFolderUrl1}" target="_blank" rel="noopener noreferrer" class="cert-card-v2 reveal-child" data-cursor="expand">
+      <a href="${c.url || certFolderUrl1}" target="_blank" rel="noopener noreferrer" class="cert-card-v2${c.hideOnMobile ? ' cert-card-v2--hide-mobile' : ''} reveal-child" data-cursor="expand">
         <div class="cert-card-v2__icon">${c.icon}</div>
         <h4 class="cert-card-v2__title">${c.title}</h4>
         <p class="cert-card-v2__org">${c.org}</p>

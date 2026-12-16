@@ -1714,6 +1714,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
     padding: 11px 9px;
     border-radius: 13px;
   }
+  .cert-card-v2.cert-card-v2--hide-mobile { display: none; }
   .cert-card-v2__icon { width: 32px; height: 32px; font-size: 15px; border-radius: 9px; margin-bottom: 6px; }
   .cert-card-v2__title { font-size: 11.5px; margin-bottom: 3px; line-height: 1.25; }
   .cert-card-v2__org { font-size: 10px; margin-bottom: 8px; }
