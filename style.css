@@ -639,7 +639,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 .about-section__stat-num { font-size: 28px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
 .about-section__stat-label { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
-.about-section__divider { max-width: 1100px; margin: 52px auto; display: flex; justify-content: center; }
+.about-section__divider { max-width: 1100px; margin: 16px auto; display: flex; justify-content: center; }
 .about-section__divider-line { width: 220px; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
 
 .about-section__techwall { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
@@ -684,7 +684,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 .skill-card__name { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-align: center; line-height: 1.25; }
 
 /* ── EXPERIENCE ── */
-.vexp-section { padding: 75px 0 85px; position: relative; overflow: hidden; }
+.vexp-section { padding: 75px 0 42px; position: relative; overflow: hidden; }
 .vexp-section__container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 .vexp-section__bg { position: absolute; inset: 0; pointer-events: none; }
 .vexp-section__orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.12; }
@@ -749,14 +749,14 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 .vexp-card__detail-btn:hover { background: var(--accent); color: #fff; }
 
 /* ── WHAT I BUILD: SINGLE-ROW 6-ITEM FLEXBOX ── */
-.cap-section { position: relative; padding: 75px 28px 65px; text-align: center; overflow: hidden; }
+.cap-section { position: relative; padding: 40px 28px 65px; text-align: center; overflow: hidden; }
 .cap-bg { position: absolute; inset: 0; pointer-events: none; }
 .cap-bg__gradient { position: absolute; border-radius: 50%; filter: blur(100px); }
 .cap-bg__gradient--1 { width: 500px; height: 500px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent 70%); }
 .cap-bg__gradient--2 { width: 400px; height: 400px; bottom: -80px; right: -60px; background: radial-gradient(circle, rgba(var(--accent-rgb), 0.1), transparent 70%); }
 .cap-bg__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(var(--accent-rgb), 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent-rgb), 0.04) 1px, transparent 1px); background-size: 60px 60px; }
 
-.cap-header { position: relative; z-index: 2; margin-bottom: 42px; }
+.cap-header { position: relative; z-index: 2; margin-bottom: 32px; }
 .cap-header__title { font-size: clamp(30px, 4.5vw, 44px); font-weight: 800; color: var(--text-primary); margin-bottom: 10px; }
 .cap-header__title-accent { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .cap-header__subtitle { font-family: 'Inter', sans-serif; font-size: 15.5px; color: var(--text-secondary); max-width: 540px; margin: 0 auto; line-height: 1.6; }
@@ -1617,7 +1617,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   .about-section__stats { gap: 16px; margin-top: 16px; padding-top: 14px; justify-content: space-around; }
   .about-section__stat-num { font-size: 22px; }
   .about-section__stat-label { font-size: 11px; }
-  .about-section__divider { margin: 32px auto; }
+  .about-section__divider { margin: 12px auto; }
   .about-section__techwall-header { margin-bottom: 12px; }
   .about-section__marquee { padding: 5px 0; }
   .skill-card { width: 82px; min-width: 82px; height: 82px; padding: 10px 6px; border-radius: 14px; gap: 5px; }
@@ -1625,7 +1625,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   .skill-card__name { font-size: 10px; }
 
   /* Experience on Phone */
-  .vexp-section { padding: 48px 0 56px; }
+  .vexp-section { padding: 44px 0 26px; }
   .vexp-section__container { padding: 0 16px; }
   .vexp-section__header { margin-bottom: 30px; }
   .vexp-timeline__line { left: 10px; transform: none; }
@@ -1640,8 +1640,8 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   .vexp-card__summary { font-size: 12.5px; margin-bottom: 12px; }
 
   /* What I Build on Phone (2-per-row compact grid) */
-  .cap-section { padding: 48px 14px 44px; }
-  .cap-header { margin-bottom: 26px; }
+  .cap-section { padding: 26px 14px 40px; }
+  .cap-header { margin-bottom: 20px; }
   .cap-grid { gap: 10px; padding: 4px 0; }
   .cap-card { flex: 1 1 calc(50% - 6px); min-width: 145px; }
   .cap-card__inner { padding: 16px 13px; border-radius: 16px; gap: 8px; }
