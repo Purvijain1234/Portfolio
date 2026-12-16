@@ -639,7 +639,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 .about-section__stat-num { font-size: 28px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
 .about-section__stat-label { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
-.about-section__divider { max-width: 1100px; margin: 16px auto; display: flex; justify-content: center; }
+.about-section__divider { max-width: 1100px; margin: 68px auto; display: flex; justify-content: center; }
 .about-section__divider-line { width: 220px; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent); border-radius: 2px; }
 
 .about-section__techwall { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
@@ -1617,7 +1617,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   .about-section__stats { gap: 16px; margin-top: 16px; padding-top: 14px; justify-content: space-around; }
   .about-section__stat-num { font-size: 22px; }
   .about-section__stat-label { font-size: 11px; }
-  .about-section__divider { margin: 12px auto; }
+  .about-section__divider { margin: 44px auto; }
   .about-section__techwall-header { margin-bottom: 12px; }
   .about-section__marquee { padding: 5px 0; }
   .skill-card { width: 82px; min-width: 82px; height: 82px; padding: 10px 6px; border-radius: 14px; gap: 5px; }
